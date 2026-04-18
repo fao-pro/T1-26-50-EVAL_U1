@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ConAravena – Consultoría & Desarrollo de Software</title>
+  <meta name="description" content="EVAL_U1.ARAVENA.FABIAN" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    /* ######################### ESTILOS CSS ######################### */
+    :root {
+      --bg: #f5f3ee;
+      --bg2: #eceae3;
+      --surface: #ffffff;
+      --border: #d8d4c8;
+      --text: #1a1916;
+      --text2: #5a5750;
+      --accent: #c8562a;
+      --accent2: #1f4e79;
+      --accent-light: #fceee8;
+      --nav-bg: rgba(245,243,238,0.92);
+      --card-shadow: 0 2px 20px rgba(0,0,0,0.07);
+      --radius: 12px;
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+    [data-theme="dark"] {
+      --bg: #0f0e0c;
+      --bg2: #181714;
+      --surface: #1f1e1b;
+      --border: #2e2c28;
+      --text: #f0ece2;
+      --text2: #9a9590;
+      --accent: #e8703a;
+      --accent2: #5ba0d8;
+      --accent-light: #2a1a10;
+      --nav-bg: rgba(15,14,12,0.92);
+      --card-shadow: 0 2px 24px rgba(0,0,0,0.4);
+    }
+
+    /* BASE */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.4s, color 0.4s;
+      line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+      transition: background 0.4s, border-color 0.4s;
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 800; font-size: 1.4rem;
+      letter-spacing: -0.03em;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .logo span { color: var(--accent); }
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+      font-size: 0.875rem; font-weight: 500;
+    }
+    .nav-links a {
+      color: var(--text2);
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 2px; background: var(--accent);
+      transform: scaleX(0); transition: transform 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-right { display: flex; align-items: center; gap: 1rem; }
+    .theme-toggle {
+      width: 44px; height: 24px;
+      background: var(--border);
+      border-radius: 999px;
+      border: none; cursor: pointer;
+      position: relative;
+      transition: background 0.3s;
+    }
+    .theme-toggle::after {
+      content: '';
+      position: absolute;
+      top: 3px; left: 3px;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: var(--text);
+      transition: transform 0.3s, background 0.3s;
+    }
+    [data-theme="dark"] .theme-toggle::after { transform: translateX(20px); }
+    .toggle-label { font-size: 0.75rem; color: var(--text2); user-select: none; }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--text); border-radius: 2px; transition: 0.3s;
+    }
+
+    /* NAVEGACION en MOVIL */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none; flex-direction: column;
+        position: absolute; top: 64px; left: 0; right: 0;
+        background: var(--bg); border-bottom: 1px solid var(--border);
+        padding: 1.5rem 5%;
+        gap: 1.5rem;
+      }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .toggle-label { display: none; }
+    }
+
+    #home {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 100px 5% 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 30%, rgba(200,86,42,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 70%, rgba(31,78,121,0.06) 0%, transparent 60%);
+    }
+    [data-theme="dark"] .hero-bg {
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 30%, rgba(232,112,58,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 70%, rgba(91,160,216,0.08) 0%, transparent 60%);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3rem; align-items: center;
+      max-width: 1200px; width: 100%; margin: auto;
+      position: relative; z-index: 1;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 4px 12px; border-radius: 999px;
+      margin-bottom: 1.2rem;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      margin-bottom: 1.4rem;
+    }
+    .hero-title em { font-style: normal; color: var(--accent); }
+    .hero-sub {
+      color: var(--text2);
+      font-size: 1rem;
+      max-width: 480px;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent); color: #fff;
+      padding: 12px 28px; border-radius: var(--radius);
+      font-family: var(--font-display); font-weight: 700;
+      font-size: 0.9rem; letter-spacing: 0.01em;
+      border: none; cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(200,86,42,0.35);
+    }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: var(--text);
+      padding: 12px 28px; border-radius: var(--radius);
+      font-family: var(--font-display); font-weight: 700;
+      font-size: 0.9rem;
+      border: 1.5px solid var(--border); cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      margin-left: 1rem;
+    }
+    .btn-secondary:hover { border-color: var(--accent); background: var(--accent-light); }
+    .hero-visual {
+      display: flex; justify-content: center; align-items: center;
+    }
+    .hero-card-cluster {
+      position: relative; width: 340px; height: 340px;
+    }
+    .hc {
+      position: absolute;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.2rem 1.4rem;
+      box-shadow: var(--card-shadow);
+      animation: float 4s ease-in-out infinite;
+    }
+    .hc:nth-child(1) { top: 0; left: 20px; width: 180px; animation-delay: 0s; }
+    .hc:nth-child(2) { top: 80px; right: 0; width: 160px; animation-delay: 1s; }
+    .hc:nth-child(3) { bottom: 20px; left: 0; width: 200px; animation-delay: 2s; }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .hc-icon { font-size: 1.6rem; margin-bottom: 6px; }
+    .hc-label { font-size: 0.72rem; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: 0.08em; }
+    .hc-value { font-family: var(--font-display); font-weight: 700; font-size: 1rem; }
+
+    @media (max-width: 768px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+    }
+
+    /* SECCION */
+    section { padding: 90px 5%; }
+    .section-inner { max-width: 1200px; margin: auto; }
+    .section-tag {
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800; letter-spacing: -0.04em;
+      line-height: 1.1; margin-bottom: 1rem;
+    }
+    .section-desc { color: var(--text2); max-width: 520px; line-height: 1.7; }
+
+    /* SERVICIOS */
+    #servicios { background: var(--bg2); }
+    .services-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      cursor: default;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--accent);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.1); border-color: var(--accent); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon {
+      width: 48px; height: 48px;
+      background: var(--accent-light);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 1.2rem;
+    }
+    .service-name {
+      font-family: var(--font-display);
+      font-weight: 700; font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+    }
+    .service-desc { font-size: 0.875rem; color: var(--text2); line-height: 1.65; }
+    #loading-services {
+      text-align: center; color: var(--text2);
+      padding: 3rem 0; font-size: 0.9rem;
+    }
+
+    /* NOSOTROS */
+    #nosotros .section-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+    }
+    .about-visual {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+    .about-stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      text-align: center;
+    }
+    .about-stat-num {
+      font-family: var(--font-display);
+      font-size: 2.2rem; font-weight: 800;
+      color: var(--accent);
+    }
+    .about-stat-label { font-size: 0.78rem; color: var(--text2); margin-top: 2px; }
+    .about-stat:first-child { grid-column: span 2; }
+    .mission-vision { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+    .mv-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 1rem 1.4rem;
+    }
+    .mv-card h4 { font-family: var(--font-display); font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; }
+    .mv-card p { font-size: 0.85rem; color: var(--text2); line-height: 1.6; }
+
+    @media (max-width: 900px) {
+      #nosotros .section-inner { grid-template-columns: 1fr; }
+      .about-visual { order: -1; }
+    }
+
+    /* CONTACTO */
+    #contacto { background: var(--bg2); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.4fr;
+      gap: 4rem; align-items: start;
+    }
+    .contact-info h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem; font-weight: 700; margin-bottom: 1.5rem;
+    }
+    .contact-detail {
+      display: flex; gap: 0.8rem; align-items: flex-start;
+      margin-bottom: 1.2rem;
+    }
+    .contact-detail-icon {
+      width: 36px; height: 36px; flex-shrink: 0;
+      background: var(--accent-light);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .contact-detail-text { font-size: 0.875rem; line-height: 1.5; }
+    .contact-detail-text strong { display: block; font-weight: 600; margin-bottom: 2px; }
+    .contact-detail-text span { color: var(--text2); }
+
+    /* FORMULARIO */
+    .contact-form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.4rem;
+      box-shadow: var(--card-shadow);
+    }
+    .contact-form h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem; font-weight: 700; margin-bottom: 1.6rem;
+    }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem; font-weight: 600;
+      margin-bottom: 6px; color: var(--text);
+    }
+    .form-group label .req { color: var(--accent); margin-left: 2px; }
+    .form-control {
+      width: 100%;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-family: var(--font-body); font-size: 0.9rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-control:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(200,86,42,0.12);
+    }
+    .form-control.error { border-color: #e53e3e; }
+    .form-control.success { border-color: #38a169; }
+    .error-msg {
+      font-size: 0.78rem; color: #e53e3e;
+      margin-top: 4px; display: none;
+    }
+    .error-msg.visible { display: block; }
+    select.form-control { cursor: pointer; }
+    textarea.form-control { resize: vertical; min-height: 110px; }
+    .form-submit {
+      width: 100%;
+      background: var(--accent); color: #fff;
+      border: none; border-radius: 8px;
+      padding: 12px;
+      font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      margin-top: 0.5rem;
+    }
+    .form-submit:hover { background: #b8461a; transform: translateY(-1px); }
+    .form-success {
+      display: none;
+      text-align: center; padding: 2rem 1rem;
+    }
+    .form-success.visible { display: block; }
+    .form-success-icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+    .form-success p { color: var(--text2); font-size: 0.9rem; margin-top: 0.4rem; }
+
+    @media (max-width: 900px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    /* PIE DE PAGINA */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 5%;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-weight: 800; font-size: 1.1rem;
+    }
+    .footer-logo span { color: var(--accent); }
+    footer p { font-size: 0.8rem; color: var(--text2); }
+
+    /* SCROLL REVEAL */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s, transform 0.6s; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* NOTIFICACION */
+    .toast {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+      background: var(--text); color: var(--bg);
+      padding: 12px 20px; border-radius: 8px;
+      font-size: 0.875rem; font-weight: 500;
+      transform: translateY(80px); opacity: 0;
+      transition: 0.35s cubic-bezier(0.34,1.56,0.64,1);
+      pointer-events: none;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    /* ######################### FIN ESTILOS CSS ######################### */
+  </style>
+</head>
+<body>
+
+<!-- NAVEGACION -->
+<nav>
+  <a href="#home" class="logo">Con<span>Aravena</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" onclick="cerrarMenu()">Home</a></li>
+    <li><a href="#servicios" onclick="cerrarMenu()">Nuestros Servicios</a></li>
+    <li><a href="#nosotros" onclick="cerrarMenu()">Nosotros</a></li>
+    <li><a href="#contacto" onclick="cerrarMenu()">Contáctenos</a></li>
+  </ul>
+  <div class="nav-right">
+    <span id="themeToggle" style="display: flex; align-items: center; gap: 0.5rem;">
+      <span class="toggle-label" id="themeLabel">🌙</span>
+      <button class="theme-toggle" aria-label="Cambiar tema"></button>
+    </span>
+    <button class="hamburger" id="hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- INICIO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid">
+    <div class="reveal">
+      <a href="#servicios"><span class="hero-tag">Soluciones Digitales Integrales</span></a>
+      <h1 class="hero-title">
+        Transforma tu empresa con <em>tecnología</em> que impulsa resultados
+      </h1>
+      <p class="hero-sub">
+        En ConAravena combinamos consultoría estratégica y desarrollo de software para llevar tu organización al siguiente nivel digital.
+      </p>
+      <div>
+        <a href="#servicios" class="btn-primary">Ver Servicios →</a>
+        <a href="#contacto" class="btn-secondary">Contáctenos</a>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="hero-card-cluster">
+        <div class="hc">
+          <a title="Ver Información sobre Nosotros" href="#nosotros">
+            <div class="hc-icon">🚀</div>
+            <div class="hc-label">Proyectos</div>
+          </a>
+          <div class="hc-value">+120 entregados</div>
+        </div>
+        <div class="hc">
+          <a title="Ver Servicios" href="#servicios">
+            <div class="hc-icon">⭐</div>
+            <div class="hc-label">Satisfacción</div>
+          </a>
+          <div class="hc-value">98%</div>
+        </div>
+        <div class="hc">
+          <a title="Ver Información de Contacto" href="#contacto">
+            <div class="hc-icon">🌎</div>
+            <div class="hc-label">Presencia</div>
+          </a>
+          <div class="hc-value">LATAM & US</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="section-inner">
+    <div class="services-header reveal">
+      <div>
+        <p class="section-tag"><a href="#servicios">Lo que hacemos</a></p>
+        <h2 class="section-title">Nuestros Servicios</h2>
+        <p class="section-desc">Soluciones especializadas para cada etapa de tu transformación digital.</p>
+      </div>
+    </div>
+    <div id="loading-services">Cargando servicios...</div>
+    <div class="services-grid" id="servicesGrid" style="display:none"></div>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros">
+  <div class="section-inner">
+    <div class="about-visual reveal" id="aboutStats">
+      <div class="about-stat">
+        <div class="about-stat-num">2015</div>
+        <div class="about-stat-label">Año de fundación</div>
+      </div>
+      <div class="about-stat">
+        <div class="about-stat-num">+50</div>
+        <div class="about-stat-label">Profesionales</div>
+      </div>
+      <div class="about-stat">
+        <div class="about-stat-num">+120</div>
+        <div class="about-stat-label">Proyectos</div>
+      </div>
+    </div>
+    <div class="reveal">
+      <p class="section-tag"><a href="#nosotros">Quiénes somos</a></p>
+      <h2 class="section-title">Nosotros</h2>
+      <p class="section-desc" id="aboutDesc">Cargando información...</p>
+      <div class="mission-vision" id="misionVision"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="section-inner">
+    <div class="reveal" style="margin-bottom:3rem">
+      <p class="section-tag"><a href="#contacto">Trabajemos juntos</a></p>
+      <h2 class="section-title">Contáctenos</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>Información de contacto</h3>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📍</div>
+          <div class="contact-detail-text">
+            <strong>Dirección</strong>
+            <span>Av. Providencia 1234, Oficina 601<br>Providencia, Santiago – Chile</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📞</div>
+          <div class="contact-detail-text">
+            <strong>Teléfono</strong>
+            <span>+56 2 1234 5678</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">✉️</div>
+          <div class="contact-detail-text">
+            <strong>Email</strong>
+            <span>info@coningenio.cl <br><a href="mailto:fabian@aravena.dev">fabian@aravena.dev</a></span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">🌐</div>
+          <div class="contact-detail-text">
+            <strong>Web</strong>
+            <span>www.coningenio.cl <br><a href="https://fabian.aravena.dev">fabian.aravena.dev</a></span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <h3><span id="titulo-nombre">Envíanos un mensaje</span></h3>
+        <div id="formContent">
+          <div class="form-group">
+            <label for="nombre">Nombre completo <span class="req">*</span></label>
+            <input type="text" id="nombre" class="form-control" placeholder="Ej: Juan Pérez González" maxlength="100" />
+            <span class="error-msg" id="err-nombre">Ingrese su nombre completo.</span>
+          </div>
+          <div class="form-group">
+            <label for="servicio">Servicio de interés <span class="req">*</span></label>
+            <select id="servicio" class="form-control">
+              <option value="">— Selecciona un servicio —</option>
+              <option value="Consultoría Digital">Consultoría Digital</option>
+              <option value="Soluciones Multiexperiencia">Soluciones Multiexperiencia</option>
+              <option value="Evolución de Ecosistemas">Evolución de Ecosistemas</option>
+              <option value="Soluciones Low-Code">Soluciones Low-Code</option>
+            </select>
+            <span class="error-msg" id="err-servicio">Por favor, selecciona un servicio.</span>
+          </div>
+          <div class="form-group">
+            <label for="mensaje">Mensaje <span class="req">*</span></label>
+            <textarea id="mensaje" class="form-control" placeholder="Describe brevemente tu consulta o proyecto..."></textarea>
+            <span class="error-msg" id="err-mensaje">El mensaje debe tener al menos 12 caracteres.</span>
+          </div>
+          <button class="form-submit" id="btnSubmit" onclick="enviarFormulario()">Enviar mensaje</button>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <div class="form-success-icon">✅</div>
+          <h4 style="font-family:var(--font-display);font-weight:700">¡Mensaje enviado!</h4>
+          <p>Gracias por contactarnos. Te responderemos pronto.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PIE DE PAGINA -->
+<footer>
+  <a href="#home"><div class="footer-logo">Con<span>Aravena</span></div></a>
+  <p><a href="#nosotros">© 2026 ConAravena SpA</a> · <a href="#contacto">Santiago, Chile</a></p>
+  <a href="#servicios"><p style="font-size:0.78rem;color:var(--text2)">Soluciones Digitales Integrales</p></a>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  /* ######################### JAVASCRIPT ######################### */
+  const SERVICES_JSON = {
+    services: [
+      {
+        id: 1,
+        name: "Consultoría Digital",
+        description: "Acompañamos a tu organización en el proceso de transformación digital, definiendo estrategias claras y accionables para modernizar tus procesos y aumentar la competitividad.",
+        icon: "💡"
+      },
+      {
+        id: 2,
+        name: "Soluciones Multiexperiencia",
+        description: "Diseñamos y desarrollamos experiencias digitales omnicanal que conectan a tus clientes con tu empresa de manera fluida y coherente en todos los puntos de contacto.",
+        icon: "🖥️"
+      },
+      {
+        id: 3,
+        name: "Evolución de Ecosistemas",
+        description: "Modernizamos tus sistemas legacy y arquitecturas tecnológicas, migrando hacia plataformas cloud-native que escalan con el crecimiento de tu negocio.",
+        icon: "🔄"
+      },
+      {
+        id: 4,
+        name: "Soluciones Low-Code",
+        description: "Aceleramos el desarrollo de aplicaciones corporativas con plataformas low-code, reduciendo tiempos de entrega y permitiendo que el negocio participe activamente en la construcción.",
+        icon: "⚡"
+      }
+    ]
+  };
+
+  const ABOUT_JSON = {
+    company: "ConAravena",
+    description: "Somos una empresa chilena especializada en consultoría y desarrollo de software, con más de 9 años de experiencia ayudando a organizaciones a adaptarse al entorno digital. Nuestro equipo multidisciplinario une expertise técnico con visión de negocio para entregar soluciones que generan impacto real.",
+    mission: "Entregar soluciones digitales innovadoras que transformen la manera en que las organizaciones operan, generando valor sostenible para nuestros clientes y la sociedad.",
+    vision: "Ser el socio tecnológico de referencia en Latinoamérica, reconocido por nuestra excelencia, ética e impacto positivo en la digitalización de las empresas.",
+    values: ["Excelencia", "Innovación", "Colaboración", "Integridad"]
+  };
+
+  /* CARGAR SERVICIOS (JSON) */
+  function loadServicios() {
+    setTimeout(() => {
+      const grid = document.getElementById('servicesGrid');
+      const loader = document.getElementById('loading-services');
+      const data = SERVICES_JSON;
+
+      // Cargar select del formulario
+      const sel = document.getElementById('servicio');
+      sel.innerHTML = '<option value="">— Selecciona un servicio —</option>';
+      data.services.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s.name;
+        opt.textContent = s.name;
+        sel.appendChild(opt);
+      });
+
+      data.services.forEach((s, i) => {
+        const card = document.createElement('div');
+        card.className = 'service-card reveal';
+        card.style.transitionDelay = `${i * 0.08}s`;
+        card.innerHTML = `
+          <div class="service-icon">${s.icon}</div>
+          <div class="service-name">${s.name}</div>
+          <div class="service-desc">${s.description}</div>
+        `;
+        grid.appendChild(card);
+      });
+
+      loader.style.display = 'none';
+      grid.style.display = 'grid';
+      initReveal();
+    }, 500);
+  }
+
+  /* CARGAR NOSOTROS (JSON) */
+  function loadNosotros() {
+    setTimeout(() => {
+      const data = ABOUT_JSON;
+      document.getElementById('aboutDesc').textContent = data.description;
+      const mv = document.getElementById('misionVision');
+      mv.innerHTML = `
+        <div class="mv-card">
+          <h4><a href="#nosotros">🎯 Misión</a></h4>
+          <p>${data.mission}</p>
+        </div>
+        <div class="mv-card">
+          <h4><a href="#nosotros">🔭 Visión</a></h4>
+          <p>${data.vision}</p>
+        </div>
+        <div class="mv-card">
+          <h4><a href="#nosotros">💎 Valores</a></h4>
+          <p>${data.values.join(' · ')}</p>
+        </div>
+      `;
+    }, 300);
+  }
+
+  /* DIA / NOCHE */
+  const html = document.documentElement;
+  const toggle = document.getElementById('themeToggle');
+  const label = document.getElementById('themeLabel');
+
+  /* LOCAL STORAGE para Dia o Noche */
+  const saved = localStorage.getItem('theme');
+  if (saved) { html.setAttribute('data-theme', saved); label.textContent = saved === 'dark' ? '☀️' : '🌙'; }
+
+  toggle.addEventListener('click', () => {
+    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    label.textContent = next === 'dark' ? '☀️' : '🌙';
+    localStorage.setItem('theme', next);
+  });
+
+  /* MENU HAMBURGER */
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+  function cerrarMenu() { document.getElementById('navLinks').classList.remove('open'); }
+
+  /* SCROLL */
+  function initReveal() {
+    const els = document.querySelectorAll('.reveal:not(.visible)');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(el => obs.observe(el));
+  }
+
+  /* VALIDACIONES */
+  function validar(id, errorId, condition) {
+    const el = document.getElementById(id);
+    const err = document.getElementById(errorId);
+    if (condition(el.value)) {
+      el.classList.remove('error'); el.classList.add('success');
+      err.classList.remove('visible');
+      if (id === 'nombre') {
+        document.getElementById('titulo-nombre').textContent = "Hola " + el.value.trim() + ", envíanos un mensaje";
+      }
+      return true;
+    } else {
+      el.classList.add('error'); el.classList.remove('success');
+      err.classList.add('visible');
+      if (id === 'nombre') {
+        document.getElementById('titulo-nombre').textContent = 'Envíanos un mensaje';
+      }
+      return false;
+    }
+  }
+
+  /* VALIDACION EN TIEMPO REAL */
+  function validarCampos() {
+    const fields = [
+      { id: 'nombre', errorId: 'err-nombre', condition: v => v.trim().split(' ').filter(Boolean).length >= 2 && v.length <= 100, event: 'input' },
+      { id: 'servicio', errorId: 'err-servicio', condition: v => v !== '', event: 'change' },
+      { id: 'mensaje', errorId: 'err-mensaje', condition: v => v.trim().length >= 12, event: 'input' }
+    ];
+
+    fields.forEach(f => {
+      const el = document.getElementById(f.id);
+      el.addEventListener(f.event, () => {
+        validar(f.id, f.errorId, f.condition);
+      });
+    });
+  }
+
+  function enviarFormulario() {
+    const v1 = validar('nombre', 'err-nombre', v => v.trim().split(' ').filter(Boolean).length >= 2 && v.length <= 100);
+    const v2 = validar('servicio', 'err-servicio', v => v !== '');
+    const v3 = validar('mensaje', 'err-mensaje', v => v.trim().length >= 12 );
+
+    if (!v1) { document.getElementById('nombre').focus(); return; }
+    if (!v2) { document.getElementById('servicio').focus(); return; }
+    if (!v3) { document.getElementById('mensaje').focus(); return; }
+
+    const data = {
+      nombre: document.getElementById('nombre').value.trim(),
+      servicio: document.getElementById('servicio').value,
+      mensaje: document.getElementById('mensaje').value.trim()
+    };
+
+    // LOG EN CONSOLA DEL FORMULARIO
+    console.log('%c📬 ConAravena – Formulario de Contacto: EVAL_U1.ARAVENA.FABIAN', 'color:#c8562a;font-size:14px;font-weight:bold');
+    console.table(data);
+    console.log('Datos completos:', JSON.stringify(data, null, 2));
+
+    document.getElementById('formContent').style.display = 'none';
+    document.getElementById('titulo-nombre').style.display = 'none';
+    document.getElementById('formSuccess').classList.add('visible');
+    verNotificacion('✅ Formulario enviado. Revisa la consola.');
+  }
+
+  /* NOTIFICACION */
+  function verNotificacion(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3200);
+  }
+
+  /* INICIAR CARGA */
+  loadServicios();
+  loadNosotros();
+  initReveal();
+  validarCampos();
+  /* ######################### FIN JAVASCRIPT ######################### */
+</script>
+</body>
+</html>
